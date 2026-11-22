@@ -2,6 +2,8 @@
 -- Rex consumes the prefix while a sequence is pending; Ctrl+B twice sends it
 -- to the focused terminal when a program needs the literal key.
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")
+
 
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>s", "pane.split", { direction = "down" })
