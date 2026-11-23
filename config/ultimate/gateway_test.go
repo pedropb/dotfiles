@@ -4,7 +4,7 @@ import "testing"
 
 func TestClientPrincipal(t *testing.T) {
 	var self identity
-	self.Node.StableTailnetID, self.Node.StableID = "local", "mac"
+	self.Node.Name, self.Node.StableID = "mac.local.ts.net.", "mac"
 	self.Node.User, self.UserProfile.ID, self.UserProfile.LoginName = 1, 1, "owner"
 	phone := self
 	phone.Node.StableID = "phone"
@@ -20,7 +20,7 @@ func TestClientPrincipal(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			peer := phone
-			peer.Node.StableTailnetID, peer.Node.Tags = tc.tailnet, tc.tags
+			peer.Node.Name, peer.Node.Tags = "phone."+tc.tailnet+".ts.net.", tc.tags
 			if len(tc.tags) > 0 {
 				peer.UserProfile.LoginName = "tagged-devices"
 			}

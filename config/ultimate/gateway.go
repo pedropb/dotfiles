@@ -34,11 +34,12 @@ type config struct {
 
 type identity struct {
 	Node struct {
-		StableID        string
-		StableTailnetID string
-		User            int64
-		Tags            []string
-		Addresses       []netip.Prefix
+		StableID  string
+		Name      string
+		Sharer    int64
+		User      int64
+		Tags      []string
+		Addresses []netip.Prefix
 	}
 	UserProfile struct {
 		ID        int64
@@ -60,7 +61,7 @@ func whois(ctx context.Context, addr netip.Addr) (identity, error) {
 	if err = json.Unmarshal(out, &id); err != nil {
 		return id, err
 	}
-	if id.Node.StableID != "" && id.Node.StableTailnetID != "" {
+	if id.Node.StableID != "" && id.Node.Sharer == 0 {
 		for _, prefix := range id.Node.Addresses {
 			if prefix.Addr() == addr && prefix.IsSingleIP() {
 				return id, nil
@@ -73,7 +74,10 @@ func whois(ctx context.Context, addr netip.Addr) (identity, error) {
 const clientTag = "tag:ultimate-client"
 
 func principal(peer, self identity) string {
-	if peer.Node.StableTailnetID == "" || peer.Node.StableTailnetID != self.Node.StableTailnetID {
+	// WhoIs exposes the control-plane MagicDNS name on peers, not StableTailnetID.
+	_, localNet, _ := strings.Cut(self.Node.Name, ".")
+	_, peerNet, _ := strings.Cut(peer.Node.Name, ".")
+	if localNet == "" || peerNet != localNet || peer.Node.Sharer != 0 {
 		return ""
 	}
 	if slices.Contains(peer.Node.Tags, clientTag) {
