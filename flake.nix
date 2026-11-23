@@ -49,7 +49,12 @@
       # so nothing here reads the ambient environment: evaluation is pure.
       homeConfigurations.default = (homeManagerFor localConfig.machine.system).lib.homeManagerConfiguration {
         pkgs = pkgsFor localConfig.machine.system;
-        extraSpecialArgs = { inherit localConfig; };
+        extraSpecialArgs = {
+          inherit localConfig;
+          ultimateGatewayConfig =
+            if builtins.pathExists "${local}/ultimate-gateway.json"
+            then "${local}/ultimate-gateway.json" else null;
+        };
         modules = [ ./home/default.nix ];
       };
 

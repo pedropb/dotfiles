@@ -1,0 +1,1 @@
+Admits requests from the local private gateway for the exact HTTPS names assigned to this project in `~/.config/ultimate/gateway.json`. Each open registers a new private token; previews and other projects are not registered.

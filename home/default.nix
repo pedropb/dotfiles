@@ -10,7 +10,7 @@ let
 in
 {
 
-  imports = [ ./screenshot.nix ];
+  imports = [ ./screenshot.nix ./ultimate.nix ];
 
   options.dotfiles.git = {
     conditionalIdentities = lib.mkOption {

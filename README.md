@@ -102,6 +102,48 @@ cloning the fork at `~/src/github.com/pedropb/ultimate`, run
 from a project directory. Repeat the install when the branch's dependencies
 change. Set `ULTIMATE_CHECKOUT` to an absolute path to use another checkout.
 
+### Private Ultimate HTTPS on macOS
+
+To opt in on one Mac, put `ultimate-gateway.json` beside `local.toml` in the
+private dotfiles input, then `just switch`. Home Manager installs the config at
+`~/.config/ultimate/gateway.json` and links the admission extension into
+Ultimate’s user extension directory. Never put credentials in the JSON.
+
+```json
+{
+  "domain": "ultimate.example.com",
+  "keychainLabel": "example.com Cloudflare DNS token",
+  "projects": {
+    "ultimate.example.com": "/absolute/path/to/my-app",
+    "my-app.ultimate.example.com": "/absolute/path/to/my-app"
+  }
+}
+```
+
+Use a Cloudflare token scoped to that zone, with Zone Read and DNS Edit, in
+the login Keychain. A launch agent uses it for Let's Encrypt DNS-01 issuance
+and daily renewal checks. `ultimate-gateway-dns` creates the DNS-only A records
+for the domain and its wildcard; it refuses to replace conflicting records.
+Public DNS and certificate transparency disclose the suffix, not a public
+listener. Check `tailscale serve status` for conflicts first. On the Mac only,
+run `tailscale serve --bg --tcp=443 --proxy-protocol=2 tcp://127.0.0.1:18443`.
+This persistent TCP relay passes encrypted traffic and the original client
+address to the loopback gateway; no ts.net certificate or Funnel is used.
+Remove only this mapping with `tailscale serve --tcp=443 off` before retiring
+the gateway. Local processes are trusted, just as they are by Ultimate itself.
+
+Remote devices must have `tag:ultimate-client` in the Mac's tailnet. Grant that
+tag only TCP 443 on the Mac's Tailscale IPv4, and restrict who can assign it:
+each tagged device can operate your coding agent. Tagging replaces a device's
+user identity and can remove its user-based access to other services. The Mac
+can open its own URLs without a tag. For a phone, enable Tailscale and open the
+HTTPS name. The Mac's Tailscale daemon handles tailnet TCP 443; tailnet policy
+must allow the connection. Only listed hosts are served, and only while their
+project is running under `ultimate` on the awake, logged-in Mac. To add a
+project, add its exact hostname and checkout path, switch, and start (or
+reopen) that project. Other project names never fall back to the default.
+Launch agent logs are in `~/Library/Logs/ultimate-{gateway,certificate}.log`.
+
 ## Git authentication
 
 The profile installs `gh` and `glab`. GitHub HTTPS remotes use
