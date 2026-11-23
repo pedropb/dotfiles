@@ -23,4 +23,8 @@ lib.optional stdenv.isDarwin flameshot
   (pkgs.callPackage ../tools/cln/package.nix { })
   (pkgs.callPackage ../tools/dotfiles-local/package.nix { })
   (pkgs.callPackage ./omp.nix { })
+  (writeShellScriptBin "ultimate" ''
+    checkout="''${ULTIMATE_CHECKOUT:-$HOME/src/github.com/pedropb/ultimate}"
+    exec nix develop "$checkout" --command node "$checkout/bin/ultimate.ts" "$@"
+  '')
 ]

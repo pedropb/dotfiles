@@ -95,6 +95,13 @@ those dependencies, separating each one's exclusive size (what dropping it
 reclaims) from what it shares with the rest of the profile; `just sizes --json`
 emits the same data for further analysis.
 
+The `ultimate` command runs the current branch of the local Ultimate clone
+in its Nix dev shell, using the caller's directory as the project. After
+cloning the fork at `~/src/github.com/pedropb/ultimate`, run
+`nix develop -c pnpm install --frozen-lockfile` there, then run `ultimate`
+from a project directory. Repeat the install when the branch's dependencies
+change. Set `ULTIMATE_CHECKOUT` to an absolute path to use another checkout.
+
 ## Git authentication
 
 The profile installs `gh` and `glab`. GitHub HTTPS remotes use
