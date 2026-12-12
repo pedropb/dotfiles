@@ -166,7 +166,13 @@ in
       };
 
       profileExtra = ''
-        export PATH="$HOME/.nix-profile/bin:$PATH:$HOME/.local/bin:$HOME/.cargo/bin"
+        # macOS upgrades replace /etc/zshrc wholesale, dropping the Nix
+        # installer's env block and with it `nix` from PATH. Source the
+        # installer-owned script here so no OS update can take it away.
+        if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+          . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+        fi
+        export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin"
         export BAT_THEME="TwoDark"
       '';
 
