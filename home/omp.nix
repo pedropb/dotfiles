@@ -1,22 +1,22 @@
 { lib, stdenvNoCC, fetchurl }:
 let
-  version = "19.2.1";
+  version = "19.6.0";
   sources = {
     aarch64-darwin = {
       asset = "omp-darwin-arm64";
-      hash = "sha256-Q5QxGYN2ErLaciUKt+/iL/jKI56r69T3AvNOOhRP3T0=";
+      hash = "sha256-d2Y1e4r8OPOVQ3G0+HOq1Mqwm4XEQXE7raA1w6035FM=";
     };
     x86_64-darwin = {
       asset = "omp-darwin-x64";
-      hash = "sha256-T6ziZ1D1Z5hXpgamHfIrFYeSXUswjVk43kcNjHgM2HE=";
+      hash = "sha256-AmUavKjKPTJPSGiJlIlYdD8oiQPjtFg7IJfGV2TW1dg=";
     };
     aarch64-linux = {
       asset = "omp-linux-arm64";
-      hash = "sha256-ktTM5LFIFPa4OKqG3OxjWfDLCJy8wwDoRjy7UyaZH+A=";
+      hash = "sha256-27JrRNpKesh84k/YPfRtpLc1pDqchzeCwv2psp+zMXI=";
     };
     x86_64-linux = {
       asset = "omp-linux-x64";
-      hash = "sha256-6Lk3+b8CO6oUe90wCtVCGvCm74sfNQxHqak9X8qU/so=";
+      hash = "sha256-fipc6Df5kkt/fz+9X3RXf9zPCPl+QodtRIFHLifCbXw=";
     };
   };
   source = sources.${stdenvNoCC.hostPlatform.system}
